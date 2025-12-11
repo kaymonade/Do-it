@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DoIt‑X</title>
+
+  <!-- Fonts: professional, legible, modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessibility: skip to main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: brand, search, theme switch, nav -->
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <!-- Minimal geometric brand mark -->
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="4" rx="2"></rect>
+        <rect x="3" y="11" width="12" height="4" rx="2"></rect>
+        <rect x="3" y="17" width="8" height="4" rx="2"></rect>
+      </svg>
+      <div class="brand-text">
+        <h1 class="title">Do-It</h1>
+        <p class="motto">No Excuse, Just do it.</p>
+      </div>
+    </div>
+
+    <div class="header-group">
+      <!-- Task search -->
+      <div class="search-wrap" role="search">
+        <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+        <button id="searchClearBtn" class="icon-btn" aria-label="Clear search" title="Clear search">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Theme toggle: switch with sun/moon icons -->
+      <button id="themeToggle" class="theme-switch" aria-label="Toggle theme" title="Toggle theme">
+        <span class="switch-track">
+          <span class="switch-thumb" id="themeThumb">
+            <svg id="iconSun" class="switch-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg id="iconMoon" class="switch-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.5A9.5 9.5 0 1 1 11.5 3a7 7 0 1 0 9.5 9.5z"></path>
+            </svg>
+          </span>
+        </span>
+        <span id="themeLabel" class="switch-label">Light</span>
+      </button>
+
+      <!-- Primary nav -->
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-btn active" data-target="page-tasks" aria-current="page">Tasks</button>
+        <button class="nav-btn" data-target="page-dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="page-settings">Settings</button>
+        <button class="nav-btn" data-target="page-about">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main id="main" class="app-main" role="main">
+    <!-- Tasks page -->
+    <section id="page-tasks" class="page" aria-labelledby="tasksHeading">
+      <h2 id="tasksHeading" class="visually-hidden">Tasks</h2>
+
+      <!-- Add task form: modern, native date/time inputs -->
+      <section class="panel">
+        <h3 class="panel-title">Add a task</h3>
+        <form id="taskForm" class="task-form" autocomplete="off" novalidate>
+          <div class="form-row col-span-4">
+            <label for="taskName">Task</label>
+            <input id="taskName" name="taskName" type="text" required placeholder="e.g., Review budget @Finance #High tomorrow at 2pm" />
+            <p class="helper-text">Use clear, professional language and optionally include @Category, #Priority, and time.</p>
+          </div>
+
+          <div class="form-row">
+            <label for="taskDue">Due date</label>
+            <input id="taskDue" name="taskDue" type="date" class="input" />
+          </div>
+
+          <div class="form-row">
+            <label for="taskTime">Due time</label>
+            <!-- Native time input provides scrollers -->
+            <input id="taskTime" name="taskTime" type="time" class="input" step="300" />
+          </div>
+
+          <div class="form-row">
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory" name="taskCategory" class="input">
+              <option value="">None</option>
+              <option>Work</option>
+              <option>Personal</option>
+              <option>Health</option>
+              <option>Finance</option>
+              <option>Study</option>
+              <option>Projects</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="taskPriority" class="input">
+              <option value="">None</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="taskRepeat">Repeat</label>
+            <select id="taskRepeat" name="taskRepeat" class="input">
+              <option value="">None</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Monthly</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="taskReminder">Reminder</label>
+            <select id="taskReminder" name="taskReminder" class="input">
+              <option value="">None</option>
+              <option value="at">At due time</option>
+              <option value="5m">5 minutes before</option>
+              <option value="15m">15 minutes before</option>
+              <option value="1h">1 hour before</option>
+            </select>
+          </div>
+
+          <div class="form-actions col-span-4">
+            <button type="submit" class="btn primary">Add task</button>
+            <button type="button" id="quickAddBtn" class="btn subtle">Quick add</button>
+            <button type="reset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filters and counters -->
+      <section class="panel controls-panel">
+        <div class="filters">
+          <div class="category-tabs" role="tablist" aria-label="Filter by category">
+            <button class="tab active" data-cat="">All</button>
+            <button class="tab" data-cat="Work">Work</button>
+            <button class="tab" data-cat="Personal">Personal</button>
+            <button class="tab" data-cat="Health">Health</button>
+            <button class="tab" data-cat="Finance">Finance</button>
+            <button class="tab" data-cat="Study">Study</button>
+            <button class="tab" data-cat="Projects">Projects</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect" class="input">
+              <option value="created">Created (newest)</option>
+              <option value="name">Name</option>
+              <option value="due">Due date</option>
+              <option value="category">Category</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="counters">
+          <div class="counter-card"><div class="counter-label">Total</div><div id="countTotal" class="counter-value">0</div></div>
+          <div class="counter-card"><div class="counter-label">Completed</div><div id="countCompleted" class="counter-value">0</div></div>
+          <div class="counter-card"><div class="counter-label">Pending</div><div id="countPending" class="counter-value">0</div></div>
+        </div>
+      </section>
+
+      <!-- Task list: modern layout, inspired by Todoist -->
+      <section class="tasks-list" id="tasksList" aria-live="polite"></section>
+
+      <!-- Inline toasts/alerts -->
+      <div id="alertArea" class="alert-area" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <!-- Dashboard page -->
+    <section id="page-dashboard" class="page" aria-labelledby="dashboardHeading" hidden>
+      <h2 id="dashboardHeading" class="visually-hidden">Dashboard</h2>
+
+      <!-- Summary cards -->
+      <section class="panel stats-summary">
+        <div class="stat-item"><div class="stat-label">Total tasks</div><div id="statTotal" class="stat-value">0</div></div>
+        <div class="stat-item"><div class="stat-label">Completed</div><div id="statCompleted" class="stat-value">0</div></div>
+        <div class="stat-item"><div class="stat-label">Pending</div><div id="statPending" class="stat-value">0</div></div>
+        <div class="stat-item"><div class="stat-label">Overdue</div><div id="statOverdue" class="stat-value">0</div></div>
+        <div class="stat-item"><div class="stat-label">Completion %</div><div id="statCompletion" class="stat-value">0%</div></div>
+      </section>
+
+      <!-- Charts grid: donut for categories, bars for priority; no line graph -->
+      <section class="panel dashboard-grid">
+        <div class="dash-card">
+          <h3 class="dash-title">Category distribution</h3>
+          <canvas id="catDonut" width="360" height="360" aria-label="Category distribution donut"></canvas>
+          <div id="catLegend" class="legend"></div>
+        </div>
+
+        <div class="dash-card">
+          <h3 class="dash-title">Priority levels</h3>
+          <canvas id="priorityBars" width="480" height="360" aria-label="Priority levels bar chart"></canvas>
+          <div id="prioLegend" class="legend"></div>
+        </div>
+
+        <div class="dash-card">
+          <h3 class="dash-title">Today’s focus</h3>
+          <ul id="todayFocusList" class="focus-list" aria-live="polite"></ul>
+        </div>
+      </section>
+    </section>
+
+    <!-- Settings page -->
+    <section id="page-settings" class="page" aria-labelledby="settingsHeading" hidden>
+      <h2 id="settingsHeading" class="visually-hidden">Settings</h2>
+
+      <section class="panel">
+        <h3 class="panel-title">Preferences</h3>
+        <div class="settings-grid">
+          <label class="toggle">
+            <input type="checkbox" id="settingConfirmDelete" />
+            <span class="toggle-ui"></span>
+            <span class="toggle-label">Confirm before deleting</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="settingCompactCards" />
+            <span class="toggle-ui"></span>
+            <span class="toggle-label">Compact task cards</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="settingNotifications" />
+            <span class="toggle-ui"></span>
+            <span class="toggle-label">Desktop notifications</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="panel-title">Data</h3>
+        <div class="settings-actions">
+          <button id="resetTasksBtn" class="btn danger" type="button">Reset all tasks</button>
+          <button id="exportBtn" class="btn subtle" type="button">Export tasks (JSON)</button>
+          <label for="importInput" class="btn ghost" role="button">Import tasks (JSON)
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="panel-title">History log</h3>
+        <ul id="historyList" class="history-list" aria-live="polite" aria-label="Recent actions"></ul>
+      </section>
+    </section>
+
+    <!-- About page -->
+    <section id="page-about" class="page" aria-labelledby="aboutHeading" hidden>
+      <h2 id="aboutHeading" class="visually-hidden">About</h2>
+
+      <article class="panel">
+        <h3 class="panel-title">About DoIt‑X</h3>
+        <p>
+          Do-It is a fast, professional task manager designed to help you capture tasks quickly, schedule with clarity,
+          and review progress on a clean dashboard. It’s a client‑side web app — your data stays on your device (local storage).
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-inner">
+      <small>&copy; <span id="year"></span> Do-It</small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
